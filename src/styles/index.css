@@ -1,3 +1,6 @@
+@tailwind base;
+@tailwind components;
+
 /* =========================================================
    CampusConnect – CSS tambahan di luar Tailwind
    Warna dasar sama dengan tailwind-config.js
@@ -188,3 +191,5 @@ img { max-width: 100%; }
    selalu menang tanpa bergantung pada urutan pemuatan CSS. */
 :where(.btn, .link-more, .badge, .chip, .icon-btn) { display: inline-flex; }
 :where(.collapsible) { display: grid; }
+
+@tailwind utilities;

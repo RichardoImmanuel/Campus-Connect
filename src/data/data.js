@@ -160,3 +160,5 @@ const pengumumanData = [
   { newsId: 10, label: "Pendaftaran Beasiswa Unggulan Daerah", info: "Hingga 30 Okt 2026" },
   { newsId: 3,  label: "Perpustakaan buka hingga 21.00", info: "Selama masa ujian" }
 ];
+
+export { newsData, newsDetails, eventsData, prestasiData, pengumumanData };

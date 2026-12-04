@@ -1,0 +1,3 @@
+export const IMG_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2559"/><stop offset="1" stop-color="#0E8A8C"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/></svg>'
+);
