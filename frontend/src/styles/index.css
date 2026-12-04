@@ -173,6 +173,9 @@ img { max-width: 100%; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- Kartu pengumuman di hero ---------- */
+.hero-card { backdrop-filter: blur(6px); }
+
 /* ---------- Header halaman (Berita, Event, Prestasi) ---------- */
 .page-hero { background: var(--ink); color: #fff; }
 
