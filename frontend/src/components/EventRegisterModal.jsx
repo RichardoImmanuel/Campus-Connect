@@ -1,50 +1,37 @@
 import { useId, useState } from 'react';
 import Modal from './Modal.jsx';
 import Icon from './Icon.jsx';
-import { validasiPendaftaran } from '../utils/validasiEvent.js';
+import FormInput from './FormInput.jsx';
+import useFormValidation from '../hooks/useFormValidation.js';
+import { ATURAN_PENDAFTARAN, hanyaAngka } from '../utils/aturanValidasi.js';
+
+const SANITIZE = { nim: hanyaAngka };
 
 // Form berada di komponen anak: saat modal ditutup ia di-unmount,
 // sehingga isian otomatis ter-reset (sama seperti form.reset() versi lama).
 function RegisterForm({ events, initialEventId, onSuccess }) {
-  const [values, setValues] = useState({ nama: '', nim: '', email: '', eventId: initialEventId ? String(initialEventId) : '' });
-  const [error, setError] = useState('');
+  const [initial] = useState(() => ({ nama: '', nim: '', email: '', eventId: initialEventId ? String(initialEventId) : '' }));
+  const { field, handleSubmit, hasErrors, submitted } = useFormValidation(initial, ATURAN_PENDAFTARAN, { sanitize: SANITIZE });
 
-  const set = (key) => (ev) => setValues((v) => ({ ...v, [key]: ev.target.value }));
-
-  function handleSubmit(ev) {
-    ev.preventDefault();
-    const masalah = validasiPendaftaran(values);
-    if (masalah) {
-      setError(masalah.pesan);
-      document.getElementById(masalah.field)?.focus();
-      return;
-    }
+  const kirim = (values) => {
     const acara = events.find((e) => String(e.id) === values.eventId);
     onSuccess(values.nama.trim(), acara?.title ?? '');
-  }
+  };
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <p className="error-text" role="alert">{error}</p>
-      <div className="form-group">
-        <label htmlFor="nama">Nama Lengkap</label>
-        <input type="text" id="nama" placeholder="Masukkan nama lengkap" value={values.nama} onChange={set('nama')} data-autofocus />
-      </div>
-      <div className="form-group">
-        <label htmlFor="nim">NIM</label>
-        <input type="text" id="nim" inputMode="numeric" placeholder="Masukkan NIM" value={values.nim} onChange={set('nim')} />
-      </div>
-      <div className="form-group">
-        <label htmlFor="email">Email</label>
-        <input type="email" id="email" placeholder="nama@kampus.ac.id" value={values.email} onChange={set('email')} />
-      </div>
-      <div className="form-group">
-        <label htmlFor="pilihanEvent">Pilih Event</label>
-        <select id="pilihanEvent" value={values.eventId} onChange={set('eventId')}>
-          <option value="">-- Pilih Event --</option>
-          {events.map((e) => <option key={e.id} value={e.id}>{e.title}</option>)}
-        </select>
-      </div>
+    <form onSubmit={handleSubmit(kirim)} noValidate>
+      <p className="error-text" role="alert">{submitted && hasErrors ? 'Periksa kembali isian yang ditandai merah.' : ''}</p>
+      <FormInput label="Nama Lengkap" id="nama" placeholder="Masukkan nama lengkap" maxLength={100} data-autofocus {...field('nama')} />
+      <FormInput label="NIM" id="nim" inputMode="numeric" placeholder="Masukkan NIM (8-12 digit)" maxLength={12} {...field('nim')} />
+      <FormInput label="Email" id="email" type="email" placeholder="nama@kampus.ac.id" maxLength={100} {...field('email')} />
+      <FormInput
+        label="Pilih Event"
+        id="pilihanEvent"
+        as="select"
+        placeholderOption="-- Pilih Event --"
+        options={events.map((e) => ({ value: String(e.id), label: e.title }))}
+        {...field('eventId')}
+      />
       <button type="submit" className="btn-submit">Kirim Pendaftaran</button>
     </form>
   );
