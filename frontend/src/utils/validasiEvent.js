@@ -1,15 +1,16 @@
 // Validasi form pendaftaran event.
-// TODO: samakan aturan dengan validasi-form.js versi lama jika berbeda.
+// Aturan sekarang ada di aturanValidasi.js (sama dengan validasi-form.js versi lama)
+// dan dipakai lewat hook useFormValidation. Fungsi ini dipertahankan agar
+// kode lain yang masih mengimpornya tetap jalan.
+import { ATURAN_PENDAFTARAN } from './aturanValidasi.js';
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ID_KOLOM = { nama: 'nama', nim: 'nim', email: 'email', eventId: 'pilihanEvent' };
 
 /** Mengembalikan { field, pesan } untuk kesalahan pertama, atau null jika valid. */
-export function validasiPendaftaran({ nama, nim, email, eventId }) {
-  if (!nama.trim()) return { field: 'nama', pesan: 'Nama lengkap wajib diisi.' };
-  if (!nim.trim()) return { field: 'nim', pesan: 'NIM wajib diisi.' };
-  if (!/^\d+$/.test(nim.trim())) return { field: 'nim', pesan: 'NIM hanya boleh berisi angka.' };
-  if (!email.trim()) return { field: 'email', pesan: 'Email wajib diisi.' };
-  if (!EMAIL.test(email.trim())) return { field: 'email', pesan: 'Format email tidak valid.' };
-  if (!eventId) return { field: 'pilihanEvent', pesan: 'Pilih event yang ingin diikuti.' };
+export function validasiPendaftaran(values) {
+  for (const [kunci, cek] of Object.entries(ATURAN_PENDAFTARAN)) {
+    const pesan = cek(values[kunci] ?? '');
+    if (pesan) return { field: ID_KOLOM[kunci], pesan };
+  }
   return null;
 }
