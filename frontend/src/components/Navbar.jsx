@@ -3,8 +3,10 @@ import { Link, NavLink } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { MENU } from './menu.js';
 
+const MENU_NAV = [...MENU, { to: '/admin', label: 'Admin' }];
+
 function Tautan({ className, onClick }) {
-  return MENU.map((m) => (
+  return MENU_NAV.map((m) => (
     <li key={m.to}>
       <NavLink to={m.to} end={m.to === '/'} className={className} onClick={onClick}>
         {m.label}
